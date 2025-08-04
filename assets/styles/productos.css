@@ -1,0 +1,24 @@
+/* Hero */
+.hero {
+  background: url('../imgs/productos.banner.jpg') no-repeat center center/cover;
+  height: 100%;
+}
+
+/* Hacer imgs pequenas en productos dentro de carrito */
+.img-list-products {
+  max-width: 80px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+/* Mensaje modal */
+#addedProductMessage {
+  font-size: 1rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* Footer */
+footer i:hover {
+  color: rgb(162, 255, 255);
+}

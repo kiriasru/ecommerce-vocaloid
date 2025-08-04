@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo - Vocaloid Store</title>
+    <link rel="stylesheet" href="../bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../styles/productos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- Header y Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="/index.html">Vocaloid Store</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="/index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./compromiso.html">Compromiso</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="./productos.html">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3 position-relative">
+                            <a class="nav-link position-relative" href="#" data-bs-toggle="modal" data-bs-target="#car-modal"
+                                onclick="mostrarCarrito()" aria-label="Ver carrito">
+                                <i class="bi bi-cart-fill fs-4"></i>
+                                <span id="car-count"
+                                    class="position-relative top-0 translate-middle badge rounded-pill bg-danger">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <header class="hero d-flex align-items-center justify-content-center text-center text-white position-relative"
+        style="min-height: 300px;">
+        <div class="hero-overlay w-100 h-100 position-absolute" style="background: rgba(0,0,0,0.5); top:0; left:0;"></div>
+        <div class="z-1">
+            <h1 class="display-4 fw-bold">Catálogo de Voces Vocaloid</h1>
+            <p class="lead">Explora y adquiere tus voces favoritas para tus producciones musicales.</p>
+        </div>
+    </header>
+
+    <!-- Barra de busqueda -->
+    <section class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <input type="text" id="buscador" class="form-control form-control-lg"
+                    placeholder="Buscar por nombre de vocaloid..." oninput="filtrarProductos()" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="container mb-5">
+        <div class="row" id="contenedor-productos">
+            <!-- Cards renderizadas -->
+        </div>
+    </section>
+
+    <!-- Paginacion -->
+    <section class="container mb-5">
+        <nav>
+            <ul class="pagination justify-content-center" id="paginacion">
+                <!-- Aqui va la paginacion -->
+            </ul>
+        </nav>
+    </section>
+
+    <!-- Modal Carrito -->
+    <div class="modal fade" id="car-modal" tabindex="-1" aria-labelledby="carModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="carModalLabel">Productos en el carrito</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Mensaje no productos -->
+                    <div class="alert alert-warning text-center message-car" role="alert" hidden>
+                        🛒 No hay productos en el carrito.
+                    </div>
+
+                    <!-- Tabla carrito -->
+                    <div class="validate-car" hidden>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="hide-sm">Imagen</th>
+                                    <th>Nombre</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="list-products"></tbody>
+                        </table>
+
+                        <p class="fs-5 mt-3 text-center">Detalle de la Compra</p>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Subtotal</th>
+                                    <th>Impuesto (15%)</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detail-products"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Producto Agregado -->
+    <div class="modal fade" id="addedProductModal" tabindex="-1" aria-labelledby="addedProductModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addedProductModalLabel">Producto agregado</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="addedProductMessage"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 text-center">
+        <p class="mb-1">© 2025 Vocaloid Store. Todos los derechos reservados.</p>
+        <div>
+            <a href="#" class="text-white me-3" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white me-3" title="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="text-white me-3" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+/* Blur en la imagen del hero */
+.hero-section {
+  background: url('../imgs/banner.jpg') no-repeat center center/cover;
+  min-height: 75vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* Hero */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 1;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+/* Footer */
+footer i:hover {
+  color: rgb(162, 255, 255);
+}
